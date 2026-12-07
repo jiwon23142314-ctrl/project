@@ -1,0 +1,307 @@
+/* ==========================================================================
+   1. 전체 색상 및 테마 변수 (색상을 바꾸고 싶을 때 여기만 수정하세요)
+   ========================================================================== */
+:root {
+  /* 배경 및 기본 텍스트 색상 */
+  --bg-top: #dceeff;            /* 상단: 맑고 청량한 아침 하늘빛 */
+  --bg-bottom: #f8fafc;         /* 하단: 화이트 블루 */
+  --card-bg: #ffffff;           /* 카드 배경색 */
+  --text-main: #18202c;         /* 기본 본문 진한 네이비 */
+  --text-sub: #475569;          /* 보조 텍스트 */
+
+  /* 전체 주조색 (에너제틱 시안 블루) */
+  --primary: #0099ff;
+
+  /* 트랙별 포인트 컬러 (상단 바, 아티스트명, 감상평 테두리, 버튼에 적용) */
+  --track1-color: #0099ff;      /* 1번 곡(슈퍼소닉): 청량 시안 블루 */
+  --track2-color: #ff4d4d;      /* 2번 곡(맨정신): 강렬 코랄 레드 */
+  --track3-color: #00b894;      /* 3번 곡(첫 눈): 상쾌한 민트 에메랄드 */
+}
+
+/* ==========================================================================
+   2. 기본 초기화 및 전체 레이아웃 (.container)
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+  color: var(--text-main);
+  /* 상단은 상쾌한 하늘빛에서 하단으로 갈수록 맑고 가벼워지는 그라데이션 */
+  background: linear-gradient(180deg, var(--bg-top) 0%, #eef7ff 45%, var(--bg-bottom) 100%);
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+}
+
+/* 페이지 전체를 감싸는 컨테이너 */
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 20px 56px;
+}
+
+/* ==========================================================================
+   3. 상단 헤더 영역 (.hero-header)
+   ========================================================================== */
+.hero-header {
+  text-align: center;
+  max-width: 740px;
+  margin-bottom: 44px;
+  animation: fadeUp 0.6s ease-out;
+}
+
+.badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #0077ff, #00c6ff);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+  box-shadow: 0 6px 16px rgba(0, 153, 255, 0.25);
+}
+
+.hero-header h1 {
+  font-size: clamp(1.9rem, 4vw, 2.75rem);
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.025em;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--text-sub);
+}
+
+/* ==========================================================================
+   4. 메인 카드 그리드 (.playlist-wrapper)
+   ========================================================================== */
+.playlist-wrapper {
+  width: 100%;
+  max-width: 1160px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+/* ==========================================================================
+   5. 개별 곡 카드 스타일 (.card) 및 호버 애니메이션
+   ========================================================================== */
+.card {
+  background-color: var(--card-bg);
+  border-radius: 22px;
+  border-top: 6px solid var(--primary);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  /* 아침 햇살처럼 선명하고 깔끔한 그림자 */
+  box-shadow: 0 12px 30px rgba(0, 119, 255, 0.08);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.25s ease;
+  animation: fadeUp 0.7s ease-out both;
+}
+
+/* 카드 순차 등장 딜레이 */
+.track-1 { animation-delay: 0.05s; }
+.track-2 { animation-delay: 0.15s; }
+.track-3 { animation-delay: 0.25s; }
+
+/* 마우스 호버 시 경쾌하게 떠오르며 미세 확대 */
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 136, 255, 0.16);
+}
+
+/* ==========================================================================
+   6. 앨범 썸네일 영역 (.thumbnail-box)
+   ========================================================================== */
+.thumbnail-box {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background-color: #dbeafe;
+}
+
+.thumbnail-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.card:hover .thumbnail-box img {
+  transform: scale(1.06);
+}
+
+.track-num {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background-color: rgba(24, 32, 44, 0.8);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+/* ==========================================================================
+   7. 카드 내부 텍스트 및 감상평 영역 (.card-content)
+   ========================================================================== */
+.card-content {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.song-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.artist-name {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 14px;
+}
+
+.song-desc {
+  font-size: 0.95rem;
+  color: var(--text-sub);
+  margin-bottom: 18px;
+}
+
+/* 나의 한마디 & 감상평 박스 */
+.my-opinion {
+  background-color: #f1f7fd;
+  border-left: 4px solid var(--primary);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  flex: 1; /* 세 카드의 버튼 위치를 하단에서 가지런히 정렬 */
+}
+
+.my-opinion strong {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.my-opinion p {
+  font-size: 0.92rem;
+  color: #2c3a4b;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   8. 유튜브 바로가기 버튼 (.listen-btn)
+   ========================================================================== */
+.listen-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  text-decoration: none;
+  background-color: var(--primary);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 13px 16px;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0, 153, 255, 0.25);
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.listen-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(0, 153, 255, 0.35);
+}
+
+/* ==========================================================================
+   9. 트랙별 개별 포인트 컬러 적용 (.track-1, .track-2, .track-3)
+   ========================================================================== */
+/* 1번 곡: 슈퍼소닉 (시안 블루) */
+.track-1 { border-top-color: var(--track1-color); }
+.track-1 .artist-name { color: var(--track1-color); }
+.track-1 .my-opinion { border-left-color: var(--track1-color); background-color: #eef8ff; }
+.track-1 .listen-btn { background-color: var(--track1-color); box-shadow: 0 6px 16px rgba(0, 153, 255, 0.25); }
+
+/* 2번 곡: 맨정신 (코랄 레드) */
+.track-2 { border-top-color: var(--track2-color); }
+.track-2 .artist-name { color: var(--track2-color); }
+.track-2 .my-opinion { border-left-color: var(--track2-color); background-color: #fff2f2; }
+.track-2 .listen-btn { background-color: var(--track2-color); box-shadow: 0 6px 16px rgba(255, 77, 77, 0.25); }
+
+/* 3번 곡: 첫 눈 (민트 에메랄드) */
+.track-3 { border-top-color: var(--track3-color); }
+.track-3 .artist-name { color: var(--track3-color); }
+.track-3 .my-opinion { border-left-color: var(--track3-color); background-color: #edfaf6; }
+.track-3 .listen-btn { background-color: var(--track3-color); box-shadow: 0 6px 16px rgba(0, 184, 148, 0.25); }
+
+/* ==========================================================================
+   10. 하단 푸터 영역 (.footer)
+   ========================================================================== */
+.footer,
+footer {
+  margin-top: 48px;
+  text-align: center;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-sub);
+}
+
+/* ==========================================================================
+   11. 등장 애니메이션 및 반응형 레이아웃
+   ========================================================================== */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 태블릿 화면 (960px 이하): 2열 배치 */
+@media (max-width: 960px) {
+  .playlist-wrapper {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 모바일 화면 (640px 이하): 1열 세로 배치 */
+@media (max-width: 640px) {
+  .container {
+    padding: 32px 16px 48px;
+  }
+
+  .playlist-wrapper {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .thumbnail-box {
+    height: 200px;
+  }
+}
